@@ -58,7 +58,7 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261215-browse" />
   </head>
   <body class="app-links-page">
     <header>
@@ -95,8 +95,8 @@
         <div class="hero-card">
           <h1 id="download-title">Start a calm story moment in minutes</h1>
           <p class="app-download-benefit">Parent-led stories for ages 2–5, ready for bedtime, quiet time, or whenever your family needs a gentle reset.</p>
-          <p class="cta-access-heading">Download Baboo free · No sign-up needed</p>
-          <div class="hero-actions" aria-label="Choose your app store">
+          <p class="cta-access-heading">Free · No ads · No sign-up</p>
+          <div class="hero-actions" id="stores" aria-label="Choose your app store">
             <a
               class="store-badge-link store-badge-apple"
               href="https://apps.apple.com/us/app/baboo-stories/id6795747764"
@@ -130,11 +130,24 @@
               />
             </a>
           </div>
-          <p class="download-access">Start with free stories. An optional monthly subscription unlocks the full library.</p>
+          <p class="download-access">An optional monthly subscription unlocks the full library.</p>
+          <details class="download-qr">
+            <summary>Scan to download on your phone</summary>
+            <div class="store-qr">
+              <figure>
+                <img src="assets/images/baboo-app-store-qr.svg?v=2" alt="QR code for the App Store" width="160" height="160" loading="lazy" />
+                <figcaption>iPhone and iPad</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/images/baboo-google-play-qr.svg?v=2" alt="QR code for Google Play" width="160" height="160" loading="lazy" />
+                <figcaption>Android</figcaption>
+              </figure>
+            </div>
+          </details>
         </div>
       </section>
 
-            <section class="section app-preview" id="app-preview" aria-labelledby="preview-title" data-cta-placement="preview">
+      <section class="section app-preview" id="app-preview" aria-labelledby="preview-title" data-cta-placement="preview">
         <h2 id="preview-title">See inside the app</h2><p class="section-intro">Choose a collection, find a story, and read together at your child's pace.</p>
         <div class="app-screenshot-strip" aria-label="Baboo Stories app screenshots">
           <figure>
@@ -182,82 +195,14 @@
             </a>
           </div>
       </section>
-<section class="section app-store-section" aria-labelledby="stores">
-        <div class="app-store-header">
-          <h2 id="stores">Choose your app store</h2>
-          <p class="section-intro">Read free stories without signing up. Some stories are locked; an optional monthly subscription unlocks them.</p>
-          <ul class="trust-strip" aria-label="Baboo Stories highlights">
-            <li>Parent-led stories</li>
-            <li>Gentle bedtime mode</li>
-            <li>Available on iPhone and Android</li>
-          </ul>
-        </div>
-        <div class="card-grid app-store-grid">
-          <article class="card store-card">
-            <h3>App Store</h3>
-            <p>
-              Download Baboo Stories on iPhone or iPad for gentle bedtime
-              stories whenever your family is ready to read.
-            </p>
-            <a
-              class="store-badge-link store-badge-apple"
-              href="https://apps.apple.com/us/app/baboo-stories/id6795747764"
-              target="_blank"
-              rel="noopener"
-              data-store-link="app-store"
-              data-cta-placement="store_card"
-              aria-label="Download Baboo Stories on the App Store"
-            >
-              <img
-                src="assets/images/app-store-badge.svg"
-                alt="Download on the App Store"
-                width="120"
-                height="40"
-              />
-            </a>
-            <div class="store-qr">
-              <img
-                src="assets/images/baboo-app-store-qr.svg?v=2"
-                alt="QR code to download Baboo Stories from the App Store"
-                width="160"
-                height="160"
-              />
-              <p>Scan with your phone to open the App Store.</p>
-            </div>
-          </article>
-          <article class="card store-card">
-            <h3>Google Play</h3>
-            <p>
-              Download Baboo Stories on Android for gentle bedtime stories
-              whenever your family is ready to read.
-            </p>
-            <a
-              class="store-badge-link store-badge-google"
-              href="https://play.google.com/store/apps/details?id=baboo.stories&pcampaignid=web_share"
-              target="_blank"
-              rel="noopener"
-              data-store-link="google-play"
-              data-cta-placement="store_card"
-              aria-label="Get Baboo Stories on Google Play"
-            >
-              <img
-                src="assets/images/google-play-badge.svg"
-                alt="Get it on Google Play"
-                width="180"
-                height="53"
-              />
-            </a>
-            <div class="store-qr">
-              <img
-                src="assets/images/baboo-google-play-qr.svg?v=2"
-                alt="QR code to download Baboo Stories from Google Play"
-                width="160"
-                height="160"
-              />
-              <p>Scan with your phone to open Google Play.</p>
-            </div>
-          </article>
-        </div>
+
+      <section class="section download-sample" aria-labelledby="sample-title">
+        <span class="eyebrow">Read aloud from our blog</span>
+        <h2 id="sample-title">The Little Cup</h2>
+        <p>A little blue cup stood on the kitchen table.</p>
+        <p>“Who will sit beside me?” wondered the cup.</p>
+        <p>A small plate came first. “I will,” said the plate.</p>
+        <a class="text-link" href="/blog/bedtime-stories-for-2-year-olds/#little-cup">Read the full story</a>
       </section>
     </main>
 

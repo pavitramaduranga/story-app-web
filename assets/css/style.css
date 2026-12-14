@@ -2783,7 +2783,9 @@ h2, h3 { line-height: 1.2; }
 .table-scroll caption { text-align: left; padding: 0.75rem; }
 .table-scroll-hint { display: none; }
 @media (max-width: 720px) {
-  .home-hero { grid-template-columns: minmax(0,1fr); gap: 1.5rem; padding: 1.75rem 0 0; text-align: left; }
+  .home-hero { grid-template-columns: minmax(0,1fr); gap: 1.5rem; padding: 1.25rem 0 0; text-align: left; }
+  .home-hero h1 { margin-bottom: 0.75rem; }
+  .home-hero-copy h1 + p:not(.hero-brand) { margin-bottom: 0.875rem; }
   .home-hero-copy { grid-column: 1; grid-row: 1; }
   .home-hero picture { grid-column: 1; grid-row: 2; }
   .home-hero img { aspect-ratio: 4 / 3; }
@@ -2888,17 +2890,66 @@ footer :focus-visible, .cta-card :focus-visible, .article-content .hero-card :fo
 .blog-hub-hero .hero-card p { color: var(--text-body); }
 .blog-hub-hero .hero-actions { justify-content: flex-start; align-items: center; }
 .blog-hub-hero + #latest-posts { margin-top: 1rem; }
-.blog-hub-hero + #latest-posts .section-intro { margin-bottom: 1.5rem; }
-@media (min-width: 721px) and (max-width: 1100px) {
-  .blog-hub-hero .hero-actions { display: grid; grid-template-columns: max-content max-content; gap: 0.75rem; }
-  .blog-hub-hero .hero-actions .btn { grid-column: 1 / -1; justify-self: start; }
+.blog-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  max-width: 26rem;
+  margin-top: 1.25rem;
 }
+.blog-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0.5rem;
+  border: 1px solid #b6d3c9;
+  border-radius: var(--radius-md);
+  background: #edf6ef;
+  color: var(--brand-primary);
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.blog-shortcuts a:is(:hover, :focus-visible) {
+  background: var(--brand-primary);
+  color: white;
+}
+.blog-hub-page #latest-posts, .blog-archive, #stores { scroll-margin-top: 6rem; }
+.blog-hub-page #latest-posts .card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.blog-archive details {
+  border-top: 1px solid #cddbd3;
+}
+.blog-archive details:last-child { border-bottom: 1px solid #cddbd3; }
+.blog-archive summary, .download-qr summary {
+  padding: 0.875rem 0.25rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  cursor: pointer;
+}
+.blog-archive summary { font-size: 1.125rem; }
+.blog-archive ul {
+  margin: 0 0 1rem;
+  padding: 0 0 0 1.5rem;
+  list-style: none;
+}
+.blog-archive a, .download-sample a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 0.625rem;
+  color: var(--brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.blog-archive a:hover, .download-sample a:hover { color: var(--brand-dark); }
 @media (max-width: 720px) {
   .blog-hub-page .brand-logo { width: 52px; height: 52px; }
   .blog-hub-hero { grid-template-columns: minmax(0, 1fr); padding: 1.75rem 0 1rem; gap: 1.5rem; }
   .blog-hub-hero .hero-card h1 { font-size: clamp(2rem, 7vw, 3rem); }
   .blog-hub-hero .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0.75rem; }
-  .blog-hub-hero .hero-actions .btn { grid-column: 1 / -1; justify-self: start; }
   .blog-hub-hero .store-badge-link img { height: auto; max-height: 44px; width: 100%; }
   .blog-hero-image { grid-column: 1; grid-row: 2; }
 }
@@ -2955,8 +3006,24 @@ footer :focus-visible, .cta-card :focus-visible, .article-content .hero-card :fo
 }
 
 .app-links-page .download-access {
-  margin: 0 auto 1.15rem !important;
+  margin: 0.75rem auto 0 !important;
 }
+
+.download-qr .store-qr { justify-content: center; padding-top: 0.5rem; }
+.download-qr figure { margin: 0; font-weight: 700; }
+@media (max-width: 720px) {
+  .download-qr { display: none; }
+}
+
+.download-sample {
+  max-width: 42rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--bg-warm);
+  border-radius: var(--radius-lg);
+  border-left: 5px solid var(--brand-primary);
+}
+.download-sample h2 { margin-top: 0.5rem; }
+.download-sample p { font-size: 1.125rem; margin: 0.625rem 0; }
 
 .app-links-page .cta-access-heading {
   margin: 0 auto 0.75rem;
