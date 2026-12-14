@@ -84,7 +84,26 @@ function runClick({ pathname, link, nestedTarget = false }) {
   };
 }
 
-test('homepage Download free CTA emits one app_cta_click with the expected fields', () => {
+test('homepage gallery does not count screenshot views as store clicks', () => {
+  const ancestors = { ctaPlacement: makeLink({ attrs: { 'data-cta-placement': 'preview' } }) };
+  const click = (href, attrs) => runClick({
+    pathname: '/', link: makeLink({ href, attrs, ancestors }), nestedTarget: true
+  }).events;
+
+  assert.deepEqual(click('https://baboostories.com/assets/images/app_screens/story_view.webp'), []);
+  const comparison = click('https://baboostories.com/blog/parent-led-storytelling-vs-auto-play-story-apps/', {
+    'data-engagement-link': 'direct_comparison'
+  });
+  assert.equal(comparison.length, 1);
+  assert.equal(comparison[0].name, 'homepage_engagement_click');
+  assert.equal(comparison[0].params.engagement_target, 'direct_comparison');
+  const store = click('https://apps.apple.com/us/app/baboo-stories/id6795747764');
+  assert.equal(store.length, 1);
+  assert.equal(store[0].name, 'app_store_click');
+  assert.equal(store[0].params.cta_id, 'home_preview_ios');
+});
+
+test('legacy direct-path CTA emits one app_cta_click with the expected fields', () => {
   const link = makeLink({
     href: 'https://baboostories.com/app-links.html',
     classes: ['btn', 'btn-primary'],
