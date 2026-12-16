@@ -190,6 +190,35 @@ test('store links emit one app_store_click with platform-specific parameters', (
   }
 });
 
+test('story guides distinguish first-story and closing store clicks on both platforms', () => {
+  for (const [slug, type] of [
+    ['5-minute-bedtime-stories-by-mood', 'blog'],
+    ['bedtime-stories-for-2-year-olds', 'age_article']
+  ]) {
+    const pathname = '/blog/' + slug + '/';
+    const page = fs.readFileSync(path.join(__dirname, '..', 'blog', slug, 'index.html'), 'utf8');
+    const offers = [...page.matchAll(/data-cta-placement="([^"]+)"[^>]*>[\s\S]*?<div class="hero-actions">([\s\S]*?)<\/div>/g)];
+    assert.deepEqual(offers.map(match => match[1]), ['after_first_story', 'closing'], slug);
+    for (const [, location, badges] of offers) {
+      const ancestors = { ctaPlacement: makeLink({ attrs: { 'data-cta-placement': location } }) };
+      const platforms = [];
+      for (const [, href] of badges.matchAll(/<a [^>]*href="([^"]+)"/g)) {
+        const link = makeLink({ href: href.replaceAll('&amp;', '&'), ancestors });
+        const { events, preventDefaultCalls } = runClick({ pathname, link, nestedTarget: true });
+        assert.equal(preventDefaultCalls, 0);
+        assert.equal(events.length, 1);
+        const [{ name, params }] = events;
+        assert.equal(name, 'app_store_click');
+        assert.equal(params.source_page, pathname);
+        assert.equal(params.content_type, type);
+        assert.equal(params.cta_location, location);
+        platforms.push(params.platform);
+      }
+      assert.deepEqual(platforms.sort(), ['android', 'ios']);
+    }
+  }
+});
+
 test('one user click produces one app event and no retired duplicate event names', () => {
   const link = makeLink({
     href: 'https://baboostories.com/app-links.html',

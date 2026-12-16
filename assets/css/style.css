@@ -2948,7 +2948,8 @@ body:has(.screen-dialog[open]) { overflow: hidden; }
   max-width: 26rem;
   margin-top: 1.25rem;
 }
-.blog-shortcuts a {
+.blog-shortcuts a,
+.story-shortcuts a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2963,9 +2964,113 @@ body:has(.screen-dialog[open]) { overflow: hidden; }
   font-weight: 800;
   line-height: 1.3;
 }
-.blog-shortcuts a:is(:hover, :focus-visible) {
+.blog-shortcuts a:is(:hover, :focus-visible),
+.story-shortcuts a:is(:hover, :focus-visible) {
   background: var(--brand-primary);
   color: white;
+}
+
+/* Let families read a complete story before the first store invitation. */
+.story-guide {
+  --article-reading-width: min(46rem, 100%);
+  max-width: var(--article-shell-width);
+  margin-top: 0.5rem;
+}
+.story-breadcrumb a,
+.story-guide .next-story,
+.mood-picker a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: var(--brand-primary);
+  font-weight: 800;
+  line-height: 1.3;
+}
+.story-breadcrumb a:hover { text-decoration: underline; }
+.story-intro {
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-bottom: 0.75rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, #fff1cd, #edf6ef);
+}
+.story-intro h1 {
+  margin: 0;
+  color: var(--brand-dark);
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.story-intro p { margin: 0.75rem 0 0; max-width: 68ch; line-height: 1.45; }
+.story-intro .meta { font-size: 0.875rem; color: #485c56; }
+.story-shortcuts {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+}
+.story-shortcuts a {
+  min-height: 44px;
+  padding: 0.4rem clamp(0.4rem, 1.5vw, 1rem);
+  background: var(--bg-warm);
+}
+.story-guide .article-callout[id] { scroll-margin-top: 7rem; }
+.story-guide .story-sample { margin-top: 1rem; }
+.story-guide .story-sample p + p { margin-top: 0.4rem; }
+.story-download {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.15rem 0.75rem;
+  text-align: center;
+  background: #edf6ef;
+  border: 1px solid #b6d3c9;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.story-download strong {
+  font: 700 clamp(1.35rem, 3vw, 1.65rem)/1.2 "Fraunces", Georgia, serif;
+  color: var(--brand-dark);
+}
+.story-download p { margin-inline: auto; max-width: 45ch; }
+.story-offer { color: var(--brand-primary); font-weight: 800; }
+.story-download small { font-size: 0.875rem; }
+.story-download .hero-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 132fr) minmax(0, 149fr);
+  width: min(100%, 291px);
+  margin-inline: auto;
+  gap: 0.6rem;
+  justify-content: center;
+}
+.story-download .store-badge-link img { width: 100%; height: auto; max-height: 44px; }
+.story-guide .next-story { margin-block: -0.65rem; justify-content: center; }
+.story-guide .mood-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin-block: 0;
+}
+.story-guide .mood-picker li {
+  margin: 0;
+  padding: 0.25rem 1rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-warm);
+  border: 1px solid #e4ded0;
+  line-height: 1.4;
+}
+.mood-picker span, .mood-picker em { display: block; }
+.mood-picker em { margin-top: 0.4rem; font-size: 1rem; }
+@media (max-width: 720px) {
+  .story-guide .article-content :is(h2, h3, .article-callout)[id] { scroll-margin-top: 1rem; }
+  .story-shortcuts a { flex: 1 1 auto; font-size: 0.9375rem; }
+}
+@media (max-width: 365px) {
+  .story-intro { padding: 0.75rem; }
+  .story-shortcuts { gap: 0.35rem; }
+  .story-shortcuts a { padding-inline: 0.25rem; }
 }
 .blog-hub-page #latest-posts, .blog-archive, #stores { scroll-margin-top: 6rem; }
 .blog-hub-page #latest-posts .card-grid {
