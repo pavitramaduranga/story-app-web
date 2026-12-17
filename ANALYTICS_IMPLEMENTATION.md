@@ -87,6 +87,22 @@ Record the release date for each page. Compare the first 28 complete days after 
 
 For the next test, change one invitation at a time and watch whether the share of engaged sessions drops. Keep low counts visible alongside percentages.
 
+## Search and article changes in December 2026
+
+| Change date | Pages | What to compare |
+| --- | --- | --- |
+| Dec 15 | Five-minute stories by mood and the age-two guide | Store clicks after the first story and at the end |
+| Dec 17 | Homepage, download page, age-two guide, five-app comparison and moral stories | Organic landing sessions, engagement and store-click sessions after the new offers |
+| Dec 18 | Storytelling prompts, blog library, role play, trying new things and age-two guide | Search visits and use of the linked stories |
+| Dec 18 | Five-app comparison | Reading and listening choices, search visibility and store clicks after the Baboo example |
+| Dec 18 | Child-name and toddler reading guides | Search impressions and CTR after snippet edits |
+
+For the combined release, compare Nov 19–Dec 16 with Dec 19–Jan 15, the first 28 full days after the SEO release. Exclude the two release dates. The first-story pilot overlaps the baseline and several changes shipped close together, so the comparison cannot isolate individual effects.
+
+- Use finalized Search Console web results for all countries. Compare clicks, impressions, CTR and average position by page and separately by query, including “bedtime story app” and audio or player searches. Keep each segment’s scope consistent. Do not sum partial query rows to estimate page totals.
+- Keep the five-app comparison title and description unchanged during observation. Review the December 3 version after 28 full days and account for the December 18 layout change before testing a title. Check mobile Core Web Vitals separately when field data is available.
+- Use GA4 Organic Search landing sessions as the denominator. Count sessions containing a store click once, then split by platform where the dimension is available. Keep downloads and first story opens separate unless attribution links them to the visit.
+
 ## Validation and known limits
 
 1. Open a page with a designated CTA and enable GA4 DebugView for the test browser (for example with Google Tag Assistant or a debug-mode setup).
