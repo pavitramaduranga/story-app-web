@@ -33,15 +33,30 @@ const sitemapLastmod = new Map(
 const canonicalRows = [];
 const failures = [];
 const localLinks = [];
+const fragmentIds = new Map();
 const referencedImages = new Set();
 
 for (const file of htmlFiles) {
   const rel = relative(file);
   const html = fs.readFileSync(file, "utf8");
+  const pageUrl = new URL("/" + rel.replace(/(^|\/)index\.html$/, "$1"), SITE);
+  const baseUrl = new URL(attrMatch(html, /<base\b[^>]*\bhref=[^>]*>/i, "href") || pageUrl, pageUrl);
+  fragmentIds.set(file, new Set([...html.matchAll(/\sid=["']([^"']+)["']/gi)].map(m => m[1])));
   const title = textMatch(html, /<title>([\s\S]*?)<\/title>/i);
   const description = attrMatch(html, /<meta\b[^>]*\bname=["']description["'][^>]*>/i, "content");
   const canonicalTags = [...html.matchAll(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi)];
   const canonical = canonicalTags.length ? attrFromTag(canonicalTags[0][0], "href") : "";
+  // A legacy redirect is not another indexable copy of its destination.
+  const refresh = attrMatch(html, /<meta\b[^>]*http-equiv=["']refresh["'][^>]*>/i, "content");
+  const redirect = refresh.match(/^0\s*;\s*url=(.+)$/i);
+  if (redirect && /<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex\b/i.test(html)) {
+    const destination = new URL(redirect[1], baseUrl).href;
+    if (canonicalTags.length !== 1 || destination !== canonical || destination === pageUrl.href ||
+        !sitemapUrls.includes(destination) || sitemapUrls.includes(pageUrl.href)) {
+      failures.push(`${rel}: invalid redirect to ${destination}`);
+    }
+    continue;
+  }
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) =>
     stripTags(match[1]),
   );
@@ -81,16 +96,17 @@ for (const file of htmlFiles) {
     );
   }
 
-  for (const match of html.matchAll(/\shref=["']([^"']+)["']/gi)) {
-    const href = match[1];
-    if (/^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) continue;
-    localLinks.push({ source: file, sourceRel: rel, href });
+  for (const match of html.matchAll(/<(?:a|link)\b[^>]*\shref\s*=\s*["']([^"']+)["']/gi)) {
+    const href = match[1].replaceAll("&amp;", "&");
+    const url = new URL(href, baseUrl);
+    if (url.origin !== SITE) continue;
+    localLinks.push({ sourceRel: rel, href, url });
     if (/index\.html/i.test(href)) failures.push(`${rel}: internal href includes index.html (${href})`);
   }
 
   for (const match of html.matchAll(/\s(?:src|content)=["']([^"']+\.(?:png|jpe?g|webp|gif|svg))(?:\?[^"']*)?["']/gi)) {
-    const imagePath = resolveLocalAsset(match[1]);
-    if (imagePath) referencedImages.add(imagePath);
+    const url = new URL(match[1], baseUrl);
+    if (url.origin === SITE) referencedImages.add(localPath(url));
   }
 }
 
@@ -105,10 +121,14 @@ for (const url of sitemapUrls) {
 }
 
 for (const link of localLinks) {
-  const target = resolveLocalHref(link.source, link.href);
-  if (!target) continue;
+  const target = localPath(link.url);
   if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
     failures.push(`${link.sourceRel}: broken local href ${link.href}`);
+  } else if (link.url.hash && fragmentIds.has(target)) {
+    const id = decodeURIComponent(link.url.hash.slice(1));
+    if (!fragmentIds.get(target).has(id)) {
+      failures.push(`${link.sourceRel}: missing fragment ${link.href} resolves to ${link.url.pathname}${link.url.hash}`);
+    }
   }
 }
 
@@ -183,24 +203,9 @@ function duplicates(values) {
   return [...counts.entries()].filter(([, count]) => count > 1).map(([value]) => value);
 }
 
-function resolveLocalHref(source, href) {
-  const clean = href.split("#")[0].split("?")[0];
-  if (!clean) return null;
-  let target = clean.startsWith("/")
-    ? path.join(root, clean.slice(1))
-    : path.resolve(path.dirname(source), clean);
-  if (clean.endsWith("/") || (fs.existsSync(target) && fs.statSync(target).isDirectory())) {
-    target = path.join(target, "index.html");
-  }
-  return target;
-}
-
-function resolveLocalAsset(value) {
-  let clean = value.split("#")[0].split("?")[0];
-  if (clean.startsWith(SITE)) clean = clean.slice(SITE.length);
-  if (/^https?:\/\//i.test(clean)) return null;
-  const target = clean.startsWith("/")
-    ? path.join(root, clean.slice(1))
-    : path.resolve(root, clean);
-  return fs.existsSync(target) ? path.resolve(target) : null;
+function localPath(url) {
+  const target = path.join(root, decodeURIComponent(url.pathname));
+  return url.pathname.endsWith("/") || fs.statSync(target, { throwIfNoEntry: false })?.isDirectory()
+    ? path.join(target, "index.html")
+    : target;
 }
