@@ -190,20 +190,29 @@ test('store links emit one app_store_click with platform-specific parameters', (
   }
 });
 
-test('story guides distinguish first-story and closing store clicks on both platforms', () => {
-  for (const [slug, type] of [
-    ['5-minute-bedtime-stories-by-mood', 'blog'],
-    ['bedtime-stories-for-2-year-olds', 'age_article']
+test('article store badges report the correct platform and placement without blocking navigation', () => {
+  for (const [slug, type, placements] of [
+    ['5-minute-bedtime-stories-by-mood', 'blog', ['after_first_story', 'closing']],
+    ['bedtime-stories-for-2-year-olds', 'age_article', ['after_first_story', 'closing']],
+    ['best-bedtime-story-apps-for-kids', 'comparison', ['after_baboo_example', 'closing']],
+    ['bedtime-stories-with-morals-for-toddlers', 'blog', ['after_stories']]
   ]) {
     const pathname = '/blog/' + slug + '/';
     const page = fs.readFileSync(path.join(__dirname, '..', 'blog', slug, 'index.html'), 'utf8');
     const offers = [...page.matchAll(/data-cta-placement="([^"]+)"[^>]*>[\s\S]*?<div class="hero-actions">([\s\S]*?)<\/div>/g)];
-    assert.deepEqual(offers.map(match => match[1]), ['after_first_story', 'closing'], slug);
+    assert.deepEqual(offers.map(match => match[1]), placements, slug);
     for (const [, location, badges] of offers) {
       const ancestors = { ctaPlacement: makeLink({ attrs: { 'data-cta-placement': location } }) };
       const platforms = [];
       for (const [, href] of badges.matchAll(/<a [^>]*href="([^"]+)"/g)) {
         const link = makeLink({ href: href.replaceAll('&amp;', '&'), ancestors });
+        const store = new URL(link.href);
+        if (store.hostname === 'apps.apple.com') {
+          assert.match(store.pathname, /\/id6795747764$/);
+        } else {
+          assert.equal(store.hostname, 'play.google.com');
+          assert.equal(store.searchParams.get('id'), 'baboo.stories');
+        }
         const { events, preventDefaultCalls } = runClick({ pathname, link, nestedTarget: true });
         assert.equal(preventDefaultCalls, 0);
         assert.equal(events.length, 1);

@@ -68,6 +68,25 @@ Interpretation:
 
 For the most accurate denominator, create a session segment or exploration condition for sessions that viewed pages containing designated CTAs; the site does not currently emit a separate CTA-impression event. GA4 session attribution is the source for landing page and channel reporting, while `source_page` describes the page where a click occurred.
 
+## Bedtime article pilot
+
+| Landing page | In-article placement | Later placement |
+| --- | --- | --- |
+| `/blog/bedtime-stories-for-2-year-olds/` | `after_first_story` | `closing` |
+| `/blog/best-bedtime-story-apps-for-kids/` | `after_baboo_example` | `closing` |
+| `/blog/bedtime-stories-with-morals-for-toddlers/` | `after_stories` | — |
+
+Before measuring, follow the DebugView checks below on both platforms at every listed placement. Verify one `app_store_click`, the exact `source_page`, `cta_location`, platform and store destination. Exclude test traffic. The local tests exercise the handler with a mock collector and cannot establish receipt by GA4.
+
+Record the release date for each page. Compare the first 28 complete days after release with the preceding 28 complete days, excluding release day, Sri Lanka and local hosts in both windows. Keep the original review period separate because the first-story placement changed before this release.
+
+1. Group sessions by landing path, ignoring query strings. Record total and engaged sessions, then count sessions containing at least one `app_store_click` anywhere on the visit. Divide that count by total landing sessions. Keep raw taps separate.
+2. Break clicks down by source page, placement and platform. One session can touch multiple placements. Do not sum the breakdown for the overall rate.
+3. Compare Organic Search, Direct and Organic Social separately. Check brief Direct visits by landing page, hostname and referrer, and verify the `little_cup` campaign shows Pinterest and Facebook separately. A missing referrer alone does not identify a bot.
+4. Compare first-time downloads in App Store Connect and Play Console for matching dates and countries. Record any changes in store campaigns or release timing. Avoid attributing a download to a website session without an attribution link.
+
+For the next test, change one invitation at a time and watch whether the share of engaged sessions drops. Keep low counts visible alongside percentages.
+
 ## Validation and known limits
 
 1. Open a page with a designated CTA and enable GA4 DebugView for the test browser (for example with Google Tag Assistant or a debug-mode setup).
