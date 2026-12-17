@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500" role="img" aria-labelledby="title description">
+  <title id="title">The Little Cup, a bedtime story for two-year-olds</title>
+  <desc id="description">A blue cup smiles beside a plate and a folded napkin. The cup asks who will sit beside it. Pause and let your child say “I will!”</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#123d46"/><stop offset="1" stop-color="#086c69"/>
+    </linearGradient>
+    <linearGradient id="china" x2=".8" y2="1">
+      <stop stop-color="#bdebf4"/><stop offset=".5" stop-color="#76c9e2"/><stop offset="1" stop-color="#469acc"/>
+    </linearGradient>
+    <path id="star" d="M0 -27 Q3 -3 20 0 Q3 3 0 27 Q-3 3 -20 0 Q-3 -3 0 -27" fill="#ffcf70"/>
+  </defs>
+  <path fill="#fff8e8" d="M0 0H1000V1500H0Z"/>
+  <path fill="url(#sky)" d="M0 0H1000V880Q500 1040 0 880Z"/>
+  <g fill="#fff8e8" text-anchor="middle" font-family="Georgia,serif">
+    <text x="500" y="123" font-family="Arial,sans-serif" font-size="33" font-weight="bold" letter-spacing="4" fill="#ffda91">BEDTIME STORY FOR AGE 2</text>
+    <text x="500" y="282" font-size="115" font-weight="bold">The Little Cup</text>
+    <text x="500" y="394" font-size="54" font-style="italic">“Who will sit beside me?”</text>
+  </g>
+  <use href="#star" x="102" y="482"/><use href="#star" x="887" y="546"/>
+  <use href="#star" transform="translate(727 460) scale(.67)"/><use href="#star" transform="translate(225 581) scale(.6)"/>
+  <path d="M0 800Q500 660 1000 800V924Q500 1100 0 924Z" fill="#f6cc8e"/>
+  <ellipse cx="508" cy="882" rx="364" ry="78" fill="#bc693c" opacity=".25"/>
+  <path d="M121 825L377 741 853 871 603 967Z" fill="#e37452"/>
+  <path d="M172 808L653 949M205 798L683 937M198 846L447 760" fill="none" stroke="#ffc491" stroke-width="9"/>
+  <ellipse cx="497" cy="838" rx="314" ry="89" fill="#d99865"/>
+  <ellipse cx="497" cy="822" rx="318" ry="89" fill="#fff8e8"/>
+  <ellipse cx="497" cy="822" rx="278" ry="68" fill="none" stroke="#f4b43f" stroke-width="7"/>
+  <path d="M600 617C814 493 839 770 606 767" fill="none" stroke="#5db1d7" stroke-width="50"/>
+  <path d="M600 607C809 483 829 755 606 755" fill="none" stroke="#a2e3ee" stroke-width="18" stroke-linecap="round"/>
+  <path d="M293 550Q295 841 430 845H517Q652 841 654 550Z" fill="url(#china)"/>
+  <ellipse cx="473" cy="550" rx="181" ry="53" fill="#d9f6f6"/>
+  <ellipse cx="473" cy="550" rx="157" ry="37" fill="#338bb2"/>
+  <path d="M346 571Q468 517 601 571Q474 605 346 571" fill="#96e2ed"/>
+  <g fill="#153e47">
+    <ellipse cx="390" cy="681" rx="12" ry="17"/><ellipse cx="539" cy="681" rx="12" ry="17"/>
+    <path d="M435 713Q465 753 495 713" fill="none" stroke="#153e47" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g fill="#ffab91"><ellipse cx="366" cy="720" rx="24" ry="13"/><ellipse cx="564" cy="720" rx="24" ry="13"/></g>
+  <g text-anchor="middle" font-family="Georgia,serif" fill="#163d42">
+    <text x="500" y="1100" font-size="49">Pause and let your child say</text>
+    <text x="500" y="1233" font-size="116" font-weight="bold" fill="#086c69">“I will!”</text>
+    <path d="M376 1295Q500 1287 624 1295" stroke="#f4b43f" stroke-width="9" stroke-linecap="round"/>
+    <text x="500" y="1381" font-size="46" font-weight="bold">Read the full story free</text>
+    <text x="500" y="1446" font-size="35" font-family="Arial,sans-serif" letter-spacing="2" fill="#086c69">baboostories.com</text>
+  </g>
+</svg>
