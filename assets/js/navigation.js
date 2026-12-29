@@ -249,6 +249,13 @@
       };
     }
 
+    if (link.closest('main article') && url.origin === window.location.origin &&
+        /^\/blog[/-]/.test(url.pathname) && url.pathname !== sourcePage) {
+      return { name: 'related_article_click', params: {
+        source_page: sourcePage, destination: url.pathname
+      } };
+    }
+
     if (link.hasAttribute('data-engagement-link') || url.hash) {
       return {
         name: 'homepage_engagement_click',
@@ -320,6 +327,119 @@
     });
   }
 
+  // Story markers belong on headings. Ignore illustrations and parent prompts.
+  function storyParagraphs(heading) {
+    let node = heading.nextElementSibling;
+    if (node?.matches('.story-sample')) return [...node.querySelectorAll('p')];
+    const paragraphs = [];
+    while (node?.matches('img, figure, p')) {
+      if (node.matches('p') && !node.querySelector('strong:first-child')) paragraphs.push(node);
+      node = node.nextElementSibling;
+    }
+    return paragraphs;
+  }
+
+  function initializeReading() {
+    if (!/^\/blog[/-]/.test(location.pathname)) return;
+    const article = document.querySelector('main article');
+    if (!article || typeof window.gtag !== 'function') return;
+
+    const stories = [...article.querySelectorAll('[data-story-id]')].map((heading, i) => {
+      const lines = storyParagraphs(heading);
+      const words = lines.reduce((sum, p) => sum + p.textContent.trim().split(/\s+/).length, 0);
+      return {
+        first: lines[0], middle: lines[Math.floor(lines.length / 2)], last: lines[lines.length - 1],
+        params: { story_id: heading.dataset.storyId, story_index: i + 1 },
+        // A conservative engagement proxy, not proof that a story was read.
+        minimum: Math.max(10, Math.ceil(words / 4)), seconds: 0, started: false,
+        halfway: false, done: false
+      };
+    }).filter(s => s.first);
+    const buttons = [...article.querySelectorAll(
+      'a[href*="apps.apple.com"], a[href*="play.google.com/store"], a[href$="/app-links.html"]'
+    )];
+    const viewed = new Set();
+    const reading = [30, 60, 120, 180];
+    const depths = [25, 50, 75, 90];
+    let elapsed = 0;
+    let lastInput = performance.now();
+    let previous = lastInput;
+    let scrolled = false;
+    let timer;
+
+    function emit(name, params) {
+      window.gtag('event', name, { source_page: location.pathname, ...params });
+    }
+
+    function visible(element) {
+      const box = element.getBoundingClientRect();
+      const height = Math.min(innerHeight, box.bottom) - Math.max(0, box.top);
+      return box.width > 0 && box.height > 0 && box.left < innerWidth && box.right > 0 &&
+        height >= Math.min(box.height, innerHeight) / 2;
+    }
+
+    function sample() {
+      const now = performance.now();
+      const delta = Math.min(1.25, (now - previous) / 1000);
+      previous = now;
+      if (document.hidden || now - lastInput > 60000) return;
+      const bounds = article.getBoundingClientRect();
+      if (bounds.top >= innerHeight || !bounds.height) return;
+      const depth = 100 * (innerHeight - bounds.top) / bounds.height;
+      while (scrolled && depth >= depths[0]) emit('scroll_depth', { percent_scrolled: depths.shift() });
+      if (bounds.bottom <= 0) return;
+      elapsed += delta;
+      if (elapsed >= reading[0]) emit('reading_time', { active_seconds: reading.shift() });
+
+      for (const link of buttons) {
+        const placement = getCtaLocation(link);
+        if (viewed.has(placement) || !visible(link)) continue;
+        viewed.add(placement);
+        emit('app_cta_viewed', {
+          cta_placement: placement, cta_variant: getTrackingAttribute(link, 'data-cta-variant')
+        });
+      }
+
+      for (const story of stories) {
+        if (story.done) continue;
+        if (!story.started) {
+          if (!visible(story.first)) continue;
+          story.started = true;
+          emit('story_started', story.params);
+        }
+        const top = story.first.getBoundingClientRect().top;
+        const bottom = story.last.getBoundingClientRect().bottom;
+        if (Math.min(bottom, innerHeight) - Math.max(0, top) < Math.min(80, (bottom - top) / 2)) continue;
+        story.seconds += delta;
+        if (visible(story.middle) && story.seconds >= story.minimum / 3) story.halfway = true;
+        if (story.halfway && story.seconds >= story.minimum && visible(story.last)) {
+          story.done = true;
+          emit('story_completed', { ...story.params, active_seconds: Math.floor(story.seconds) });
+        }
+      }
+    }
+
+    function resume() {
+      previous = lastInput = performance.now();
+      if (!document.hidden && !timer) timer = setInterval(sample, 1000);
+    }
+    function pause() {
+      clearInterval(timer);
+      timer = null;
+    }
+    function activity(event) {
+      if (event.type === 'scroll') scrolled = true;
+      lastInput = performance.now();
+    }
+    for (const type of ['scroll', 'pointerdown', 'keydown', 'touchstart']) {
+      window.addEventListener(type, activity, { passive: true });
+    }
+    document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+    window.addEventListener('pagehide', pause);
+    window.addEventListener('pageshow', resume);
+    resume();
+  }
+
   function initializePage() {
     document.querySelectorAll('.nav-toggle').forEach(initializeNavigation);
     initializeFooterYear();
@@ -327,6 +447,7 @@
     initializeCampaignLinkDecoration();
     initializeIntentTracking();
     initializeFaqTracking();
+    initializeReading();
   }
 
   canonicalizeIndexUrl();
