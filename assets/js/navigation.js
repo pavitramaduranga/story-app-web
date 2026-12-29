@@ -210,6 +210,8 @@
       return {
         name: 'app_store_click',
         params: {
+          cta_placement: ctaLocation,
+          ...(baseParams.cta_variant ? { cta_variant: baseParams.cta_variant } : {}),
           platform,
           source_page: sourcePage,
           cta_id: getCtaId(link, platform),
